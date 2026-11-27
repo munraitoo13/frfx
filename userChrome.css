@@ -1,36 +1,80 @@
+:root {
+  --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --apple-duration-fast: 180ms;
+  --apple-duration: 260ms;
+  --apple-duration-slow: 360ms;
+  --apple-duration-urlbar: 420ms;
+}
+
+/* smooth theme transitions across toolbars (great with Adaptive Tab Bar Color) */
+#navigator-toolbox,
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar {
+  transition:
+    background-color var(--apple-duration-slow) var(--apple-ease),
+    color var(--apple-duration-slow) var(--apple-ease) !important;
+}
+
+/* seamless toolbox */
+#navigator-toolbox {
+  border-bottom: none !important;
+}
+
 /* removes shadow under tabs */
 .tab-background[selected] {
   box-shadow: none !important;
 }
 
-/* spacing on non-pinned tabs */
-.tab-content:not([pinned]) {
-  padding: 0 1rem 0 1.5rem !important;
-}
-
-/* spacing on pinned tabs */
-.tab-content[pinned] {
+/* spacing on tabs */
+.tab-content {
   padding: 0 1rem !important;
 }
 
-/* rounding tabs */
+/* rounding and smooth tab transitions */
 .tab-background {
-  border-radius: 0.5rem !important;
+  border-radius: 0.75rem !important;
+  transition:
+    background-color var(--apple-duration) var(--apple-ease),
+    box-shadow var(--apple-duration) var(--apple-ease),
+    opacity var(--apple-duration) var(--apple-ease) !important;
 }
 
-/* rounded url bar */
-.urlbar-background {
-  border-radius: 1rem !important;
+.tab-icon-image,
+.tab-label-container {
+  transition:
+    opacity var(--apple-duration) var(--apple-ease),
+    transform var(--apple-duration) var(--apple-ease) !important;
 }
 
-/* hides close min and max buttons */
+/* smooth animated tab close button on hover */
 .tabbrowser-tab:not([pinned]) .tab-close-button {
-  display: none !important;
+  display: inline-flex !important;
+  opacity: 0 !important;
+  max-width: 0 !important;
+  padding-inline: 0 !important;
+  margin-inline: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  transform: scale(0.75) !important;
+  transition:
+    opacity var(--apple-duration) var(--apple-ease),
+    max-width var(--apple-duration) var(--apple-ease),
+    padding-inline var(--apple-duration) var(--apple-ease),
+    background-color var(--apple-duration-fast) var(--apple-ease),
+    transform var(--apple-duration) var(--apple-ease) !important;
 }
 
-/* shows close min and max buttons on hover */
 .tabbrowser-tab:not([pinned]):hover .tab-close-button {
-  display: inline-flex !important;
+  opacity: 1 !important;
+  max-width: 1.5rem !important;
+  padding-inline: 0.25rem !important;
+  pointer-events: auto !important;
+  transform: scale(1) !important;
+}
+
+.tabbrowser-tab:not([pinned]) .tab-close-button:active {
+  transform: scale(0.88) !important;
 }
 
 /* removing useless spacer */
@@ -40,50 +84,196 @@
 
 /* adding margin to the left of tabs */
 #TabsToolbar {
-  margin-left: 0.1rem;
+  margin-left: 0.25rem !important;
+}
+
+/* spacious nav-bar with top gap matching tab-to-window-top */
+#nav-bar {
+  padding-top: 0 !important;
+  padding-bottom: 0.25rem !important;
+  padding-inline: 0.35rem !important;
+}
+
+#urlbar-container {
+  --urlbar-container-padding-block: 0px !important;
+  padding-block: 0 !important;
+}
+
+/* rounded url bar (closed and open) without blue focus ring */
+#urlbar {
+  --urlbar-background-border-radius: 1rem !important;
+  --urlbar-background-border-top-radius-open: 1rem !important;
+  --urlbar-background-outline-focused: none !important;
+  --urlbar-background-border-focused: none !important;
+  --urlbar-input-container-outline-open: none !important;
+  --urlbar-input-container-outline-open-focused: none !important;
+}
+
+.urlbar[focused]:not([suppress-focus-border]) > .urlbar-background {
+  outline: none !important;
+  border-color: transparent !important;
+}
+
+#urlbar .urlbar-input-container {
+  outline: none !important;
+}
+
+.urlbar-background {
+  transition:
+    background-color var(--apple-duration-urlbar) var(--apple-ease),
+    border-color var(--apple-duration-urlbar) var(--apple-ease),
+    box-shadow var(--apple-duration-urlbar) var(--apple-ease),
+    inset var(--apple-duration-urlbar) var(--apple-ease) !important;
+}
+
+/* smooth entry animation on urlbar popover */
+.urlbarView {
+  opacity: 0 !important;
+  transform: translateY(-0.5rem) !important;
+  transition:
+    opacity var(--apple-duration-urlbar) var(--apple-ease),
+    transform var(--apple-duration-urlbar) var(--apple-ease) !important;
+}
+
+.urlbarView:popover-open {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+
+  @starting-style {
+    opacity: 0 !important;
+    transform: translateY(-0.5rem) !important;
+  }
+}
+
+/* clean url bar: reveal all urlbar icons smoothly on hover/focus */
+#urlbar #trust-icon-container,
+#urlbar #tracking-protection-icon-container,
+#urlbar #identity-box,
+#urlbar #notification-popup-box,
+#urlbar #page-action-buttons {
+  transform: scale(1) !important;
+  transition:
+    opacity var(--apple-duration) var(--apple-ease),
+    transform var(--apple-duration) var(--apple-ease) !important;
+}
+
+#urlbar:not(:hover):not([focused]) #trust-icon-container,
+#urlbar:not(:hover):not([focused]) #tracking-protection-icon-container,
+#urlbar:not(:hover):not([focused]) #identity-box,
+#urlbar:not(:hover):not([focused]) #notification-popup-box,
+#urlbar:not(:hover):not([focused]) #page-action-buttons {
+  opacity: 0 !important;
+  transform: scale(0.9) !important;
+  pointer-events: none !important;
+}
+
+/* centered url text when unfocused */
+#urlbar:not([focused]) .urlbar-input {
+  text-align: center !important;
+}
+
+/* smooth toolbar, tabbar & bookmark buttons (no transform on popup anchors) */
+.toolbarbutton-1,
+.toolbarbutton-1 > .toolbarbutton-icon,
+.toolbarbutton-1 > .toolbarbutton-badge-stack,
+toolbarbutton.bookmark-item {
+  border-radius: 0.5rem !important;
+  transition:
+    background-color var(--apple-duration-fast) var(--apple-ease),
+    opacity var(--apple-duration-fast) var(--apple-ease),
+    fill var(--apple-duration-fast) var(--apple-ease) !important;
+}
+
+/* smooth sidebar */
+#sidebar-box {
+  transition:
+    opacity var(--apple-duration-slow) var(--apple-ease),
+    background-color var(--apple-duration-slow) var(--apple-ease) !important;
 }
 
 /* removed sidebar border */
 #sidebar-splitter {
   background-color: transparent !important;
   border: none !important;
-  border-style: none !important;
 }
 
-/* history search box padding */
+/* sidebar search box padding */
 #sidebar-search-container {
-  padding: 10px 10px 10px 20px !important;
+  padding: 0.625rem 0.625rem 0.625rem 1.25rem !important;
 }
 
-/* history search styling */
-:root #search-box {
+/* sidebar search styling */
+#search-box {
   appearance: none !important;
-  -moz-appearance: none !important;
   background-color: transparent !important;
+  transition:
+    background-color var(--apple-duration) var(--apple-ease),
+    border-color var(--apple-duration) var(--apple-ease),
+    box-shadow var(--apple-duration) var(--apple-ease) !important;
 }
 
-/* history header hidden */
+/* sidebar header hidden */
 #sidebar-header {
   display: none !important;
 }
 
+/* smooth findbar */
+findbar {
+  transition:
+    opacity var(--apple-duration) var(--apple-ease),
+    transform var(--apple-duration) var(--apple-ease),
+    margin-bottom var(--apple-duration) var(--apple-ease) !important;
+}
+
+findbar[hidden="true"] {
+  opacity: 0 !important;
+  transform: translateY(0.5rem) !important;
+}
+
+.findbar-textbox,
+.findbar-button,
+.findbar-closebutton {
+  transition:
+    background-color var(--apple-duration-fast) var(--apple-ease),
+    border-color var(--apple-duration-fast) var(--apple-ease) !important;
+}
+
 /* tab group */
 .tab-group-label {
-  outline: none !important;
-  padding: 2.5px 10px !important;
+  padding: 0.15rem 0.625rem !important;
   cursor: pointer !important;
+  transition:
+    background-color var(--apple-duration-fast) var(--apple-ease),
+    opacity var(--apple-duration-fast) var(--apple-ease),
+    transform var(--apple-duration-fast) var(--apple-ease) !important;
 }
 
-/* titlebar buttons */
-.titlebar-button {
-  padding: 1rem !important;
-  height: fit-content !important;
-  border-radius: 4px !important;
+.tab-group-label:active {
+  transform: scale(0.94) !important;
 }
 
-/* titlebar button box */
-.titlebar-buttonbox {
-  display: flex !important;
-  align-items: center !important;
-  margin-right: 0.35rem !important;
+.tab-group-label:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+/* Windows-only titlebar buttons (avoids forcing an empty box on Linux) */
+@media (-moz-platform: windows) {
+  .titlebar-button {
+    padding: 1rem !important;
+    height: fit-content !important;
+    border-radius: 0.25rem !important;
+    transition:
+      background-color var(--apple-duration-fast) var(--apple-ease),
+      transform var(--apple-duration-fast) var(--apple-ease) !important;
+  }
+
+  .titlebar-button:active {
+    transform: scale(0.92) !important;
+  }
+
+  .titlebar-buttonbox {
+    display: flex !important;
+    align-items: center !important;
+    margin-right: 0.35rem !important;
+  }
 }
