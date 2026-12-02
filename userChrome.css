@@ -184,6 +184,12 @@ toolbarbutton.bookmark-item {
     fill var(--apple-duration-fast) var(--apple-ease) !important;
 }
 
+/* private browsing indicator matching tab roundness */
+.private-browsing-indicator-button,
+.private-browsing-indicator-with-label {
+  border-radius: 0.75rem !important;
+}
+
 /* smooth sidebar */
 #sidebar-box {
   transition:
@@ -259,9 +265,11 @@ findbar[hidden="true"] {
 /* Windows-only titlebar buttons (avoids forcing an empty box on Linux) */
 @media (-moz-platform: windows) {
   .titlebar-button {
-    padding: 1rem !important;
-    height: fit-content !important;
-    border-radius: 0.25rem !important;
+    padding-block: 0 !important;
+    padding-inline: 1rem !important;
+    margin-block: var(--tab-block-margin, 0.25rem) !important;
+    height: auto !important;
+    border-radius: 1rem !important;
     transition:
       background-color var(--apple-duration-fast) var(--apple-ease),
       transform var(--apple-duration-fast) var(--apple-ease) !important;
@@ -273,7 +281,7 @@ findbar[hidden="true"] {
 
   .titlebar-buttonbox {
     display: flex !important;
-    align-items: center !important;
-    margin-right: 0.35rem !important;
+    align-items: stretch !important;
+    margin-right: 0.25rem !important;
   }
 }
